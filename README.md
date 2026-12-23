@@ -7,8 +7,8 @@ Funciona encima de lo que ya tienes. Sigues creando tu `renderer`, `scene` y `ca
 ## Probarlo en local
 
 ```bash
-git clone https://github.com/AzBlacrow/three-opt.git
-cd three-opt
+git clone https://github.com/AzBlacrow/three-opt-az.git
+cd three-opt-az
 npm install
 npm start
 ```
