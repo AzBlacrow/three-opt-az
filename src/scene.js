@@ -18,7 +18,7 @@ function ensureBounds(geometry) {
  */
 export function optimizeScene(scene, renderer, device, options = {}) {
   if (!scene) {
-    throw new Error('three-opt: falta la escena.');
+    throw new Error('three-opt-az: falta la escena.');
   }
 
   const report = {
@@ -30,7 +30,7 @@ export function optimizeScene(scene, renderer, device, options = {}) {
   };
 
   scene.traverse((object) => {
-    if (object.userData?.threeOptIgnore) {
+    if (object.userData?.threeOptAzIgnore) {
       report.skipped += 1;
       return;
     }

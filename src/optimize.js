@@ -33,7 +33,7 @@ export function optimize({
   shadows,
 } = {}) {
   if (!renderer || !scene || !camera) {
-    throw new Error('three-opt: optimize() necesita renderer, scene y camera.');
+    throw new Error('three-opt-az: optimize() necesita renderer, scene y camera.');
   }
 
   const device = detectDevice();

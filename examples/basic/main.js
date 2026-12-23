@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { optimize } from 'three-opt';
+import { optimize } from 'three-opt-az';
 
 const container = document.getElementById('app');
 const statusEl = document.getElementById('status');
@@ -70,7 +70,7 @@ function applyOptimization() {
 
   const leftovers = [];
   scene.traverse((child) => {
-    if (child.userData?.threeOptInstanced) leftovers.push(child);
+    if (child.userData?.threeOptAzInstanced) leftovers.push(child);
   });
   leftovers.forEach((child) => scene.remove(child));
 

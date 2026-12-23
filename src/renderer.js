@@ -7,7 +7,7 @@ import { recommendedPixelRatio } from './device.js';
  */
 export function prepareRenderer(renderer, options = {}, device = {}) {
   if (!renderer) {
-    throw new Error('three-opt: falta el renderer.');
+    throw new Error('three-opt-az: falta el renderer.');
   }
 
   const quality = options.quality || 'preserve';

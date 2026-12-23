@@ -1,4 +1,4 @@
-# three-opt
+# three-opt-az
 
 Metes esto en un proyecto de Three.js y te quita trabajo sucio de rendimiento: pixel ratio, texturas, culling, resize, pausa en segundo plano y fugas de memoria. No cambia el look de la escena a propósito. No simplifica mallas ni baja texturas de tamaño.
 
@@ -25,13 +25,13 @@ Hace falta Node 18+ y Three.js r160 o más nuevo.
 
 ## Meterlo en tu proyecto
 
-Todavía no está en npm. Lo más simple es copiar la carpeta `src` a tu repo, por ejemplo `vendor/three-opt` o `libs/three-opt`.
+Todavía no está en npm. Lo más simple es copiar la carpeta `src` a tu repo, por ejemplo `vendor/three-opt-az` o `libs/three-opt-az`.
 
 ### Si usas Vite, Webpack o similar
 
 ```js
 import * as THREE from 'three';
-import { optimize } from './vendor/three-opt/index.js';
+import { optimize } from './vendor/three-opt-az/index.js';
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 const scene = new THREE.Scene();
@@ -73,7 +73,7 @@ function animate() {
 }
 ```
 
-O deja que three-opt pinte por ti:
+O deja que three-opt-az pinte por ti:
 
 ```js
 opt.start((time) => {
@@ -104,18 +104,18 @@ loader.load('modelo.glb', (gltf) => {
   {
     "imports": {
       "three": "./node_modules/three/build/three.module.js",
-      "three-opt": "./vendor/three-opt/index.js"
+      "three-opt-az": "./vendor/three-opt-az/index.js"
     }
   }
 </script>
 <script type="module" src="./main.js"></script>
 ```
 
-En `main.js` importas igual: `import { optimize } from 'three-opt';`
+En `main.js` importas igual: `import { optimize } from 'three-opt-az';`
 
 ## Qué conviene activar y qué no
 
-Por defecto three-opt no toca el grafo de la escena. Prepara renderer, texturas y culling, y ya.
+Por defecto three-opt-az no toca el grafo de la escena. Prepara renderer, texturas y culling, y ya.
 
 ```js
 optimize({
@@ -133,7 +133,7 @@ optimize({
 `instanceDuplicates: true` junta mallas que comparten geometría y material en un `InstancedMesh`. El aspecto no cambia, pero las mallas originales quedan ocultas. Si tu código guarda esas referencias para moverlas o hacer raycast, no lo actives, o marca esas mallas con:
 
 ```js
-mesh.userData.threeOptIgnore = true;
+mesh.userData.threeOptAzIgnore = true;
 ```
 
 `stats: true` pone un overlay con FPS, draw calls, triángulos y memoria. Útil mientras mides. En producción yo lo quitaría.
@@ -143,7 +143,7 @@ mesh.userData.threeOptIgnore = true;
 Three.js no libera solo la memoria de GPU. Si quitas un modelo y no haces dispose, la RAM de vídeo se queda pillada.
 
 ```js
-import { disposeObject, freezeStatic } from './vendor/three-opt/index.js';
+import { disposeObject, freezeStatic } from './vendor/three-opt-az/index.js';
 
 disposeObject(modeloViejo);
 scene.remove(modeloViejo);
@@ -164,7 +164,7 @@ Eso quita listeners y el overlay. El renderer lo sigues manejando tú, o llamas 
 
 ## Cosas que no hace
 
-No comprime GLB, no pasa texturas a KTX2 y no reescribe tus shaders. Si el modelo pesa 80 MB, eso se arregla en el export o con una herramienta tipo glTF Transform. three-opt entra cuando la escena ya está en el navegador.
+No comprime GLB, no pasa texturas a KTX2 y no reescribe tus shaders. Si el modelo pesa 80 MB, eso se arregla en el export o con una herramienta tipo glTF Transform. three-opt-az entra cuando la escena ya está en el navegador.
 
 Tampoco adivina qué objetos son estáticos. Congelar matrices o instanciar duplicados lo decides tú, porque si se hace solo se rompen animaciones y controles.
 

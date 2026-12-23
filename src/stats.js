@@ -51,7 +51,7 @@ export function createStatsOverlay(stats) {
   if (typeof document === 'undefined') return null;
 
   const el = document.createElement('div');
-  el.setAttribute('data-three-opt-stats', '');
+  el.setAttribute('data-three-opt-az-stats', '');
   el.style.cssText = [
     'position:fixed',
     'left:8px',

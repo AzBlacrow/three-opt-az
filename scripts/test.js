@@ -52,5 +52,5 @@ assert(frozen.matrixAutoUpdate === false, 'freezeStatic debe apagar matrixAutoUp
 
 disposeObject(scene);
 
-console.log('three-opt: tests ok');
+console.log('three-opt-az: tests ok');
 console.log(report);

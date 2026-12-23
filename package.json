@@ -1,5 +1,5 @@
 {
-  "name": "three-opt",
+  "name": "three-opt-az",
   "version": "1.0.0",
   "description": "Ajustes de rendimiento para Three.js: pixel ratio, texturas, culling, instancing y dispose.",
   "type": "module",

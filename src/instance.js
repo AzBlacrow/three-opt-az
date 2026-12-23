@@ -10,7 +10,7 @@ function materialKey(material) {
 
 function canInstance(mesh) {
   if (!mesh?.isMesh || mesh.isSkinnedMesh || mesh.isInstancedMesh) return false;
-  if (mesh.userData?.threeOptIgnore) return false;
+  if (mesh.userData?.threeOptAzIgnore) return false;
   if (mesh.children?.length) return false;
   if (!mesh.geometry || !mesh.material) return false;
   if (Array.isArray(mesh.material)) return false;
@@ -48,11 +48,11 @@ export function instanceDuplicateMeshes(scene, options = {}) {
 
     const source = meshes[0];
     const instanced = new THREE.InstancedMesh(source.geometry, source.material, meshes.length);
-    instanced.name = source.name ? `${source.name}_instances` : 'three-opt-instances';
+    instanced.name = source.name ? `${source.name}_instances` : 'three-opt-az-instances';
     instanced.castShadow = source.castShadow;
     instanced.receiveShadow = source.receiveShadow;
     instanced.frustumCulled = true;
-    instanced.userData.threeOptInstanced = true;
+    instanced.userData.threeOptAzInstanced = true;
 
     meshes.forEach((mesh, index) => {
       dummy.matrix.copy(mesh.matrixWorld);
@@ -60,7 +60,7 @@ export function instanceDuplicateMeshes(scene, options = {}) {
       dummy.updateMatrix();
       instanced.setMatrixAt(index, dummy.matrix);
       mesh.visible = false;
-      mesh.userData.threeOptReplacedBy = instanced.uuid;
+      mesh.userData.threeOptAzReplacedBy = instanced.uuid;
     });
 
     instanced.instanceMatrix.needsUpdate = true;
