@@ -1,0 +1,36 @@
+{
+  "name": "three-opt",
+  "version": "1.0.0",
+  "description": "Ajustes de rendimiento para Three.js: pixel ratio, texturas, culling, instancing y dispose.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node scripts/test.js"
+  },
+  "keywords": [
+    "three.js",
+    "threejs",
+    "optimization",
+    "performance",
+    "webgl"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "three": ">=0.160.0"
+  },
+  "devDependencies": {
+    "three": "^0.188.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
